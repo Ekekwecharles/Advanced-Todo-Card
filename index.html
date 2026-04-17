@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>todoitemcard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main class="app__main">
+        <article
+          data-testid="test-todo-card"
+          class="todo-card"
+          data-status="in-progress"
+          data-priority="medium"
+        >
+          <div class="todo-card__stack">
+            <div class="todo-card__title-row">
+              <h2 data-testid="test-todo-title" class="todo-card__title">
+                Ship the testable todo card
+              </h2>
+
+              <div class="todo-card__complete">
+                <input
+                  id="todo-complete-toggle"
+                  type="checkbox"
+                  data-testid="test-todo-complete-toggle"
+                  class="todo-card__checkbox"
+                />
+                <label
+                  for="todo-complete-toggle"
+                  class="todo-card__checkbox-label"
+                >
+                  Mark complete
+                </label>
+              </div>
+            </div>
+
+            <div
+              data-testid="test-todo-collapsible-section"
+              id="todo-collapsible-section"
+              class="todo-card__collapsible"
+            >
+              <p
+                data-testid="test-todo-description"
+                class="todo-card__description"
+              >
+                Semantic markup, exact data-testid values, keyboard support, and
+                a polite live region for the countdown hint. This stage extends
+                the original card with editing, richer status control, responsive
+                behavior, and more explicit overdue states so the component feels
+                more app-like while remaining a single self-contained todo card.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="test-todo-expand-toggle"
+              class="btn btn--ghost todo-card__expand-toggle"
+              aria-expanded="false"
+              aria-controls="todo-collapsible-section"
+            >
+              Expand description
+            </button>
+
+            <div class="todo-card__meta">
+              <span
+                data-testid="test-todo-priority-indicator"
+                class="todo-card__priority-indicator todo-card__priority-indicator--medium"
+                aria-hidden="true"
+              ></span>
+              <span data-testid="test-todo-priority" class="badge badge--medium">
+                Medium
+              </span>
+              <strong data-testid="test-todo-status" class="todo-card__status">
+                In Progress
+              </strong>
+              <label class="todo-card__status-control-label" for="todo-status-control">
+                Status
+              </label>
+              <select
+                id="todo-status-control"
+                data-testid="test-todo-status-control"
+                class="todo-card__status-control"
+                aria-label="Todo status"
+              >
+                <option value="Pending">Pending</option>
+                <option value="In Progress" selected>In Progress</option>
+                <option value="Done">Done</option>
+              </select>
+            </div>
+
+            <div class="todo-card__due">
+              <time
+                data-testid="test-todo-due-date"
+                class="todo-card__due-label"
+              ></time>
+              <span aria-live="polite" class="todo-card__timehint-wrap">
+                <time
+                  data-testid="test-todo-time-remaining"
+                  class="todo-card__timehint"
+                ></time>
+              </span>
+              <span
+                data-testid="test-todo-overdue-indicator"
+                class="todo-card__overdue-indicator"
+                hidden
+              >
+                Overdue
+              </span>
+            </div>
+
+            <ul
+              data-testid="test-todo-tags"
+              role="list"
+              class="todo-card__tags"
+            >
+              <li>
+                <span data-testid="test-todo-tag-work" class="tag">work</span>
+              </li>
+              <li>
+                <span data-testid="test-todo-tag-urgent" class="tag">urgent</span>
+              </li>
+              <li>
+                <span data-testid="test-todo-tag-design" class="tag">design</span>
+              </li>
+            </ul>
+
+            <div class="todo-card__actions">
+              <button
+                type="button"
+                data-testid="test-todo-edit-button"
+                class="btn btn--neutral"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                data-testid="test-todo-delete-button"
+                class="btn btn--danger"
+              >
+                Delete
+              </button>
+            </div>
+
+            <form
+              data-testid="test-todo-edit-form"
+              class="todo-card__edit-form"
+              hidden
+            >
+            <h3 class="todo-card__edit-form-title">Edit Todo</h2>
+
+            <div class="todo-card__edit-form-content">
+              <div class="todo-card__edit-grid">
+                <div class="todo-card__field">
+                  <label for="todo-edit-title-input">Title</label>
+                  <input
+                    id="todo-edit-title-input"
+                    name="title"
+                    type="text"
+                    data-testid="test-todo-edit-title-input"
+                  />
+                </div>
+
+                <div class="todo-card__field">
+                  <label for="todo-edit-priority-select">Priority</label>
+                  <select
+                    id="todo-edit-priority-select"
+                    name="priority"
+                    data-testid="test-todo-edit-priority-select"
+                  >
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+
+                <div class="todo-card__field todo-card__field--full">
+                  <label for="todo-edit-description-input">Description</label>
+                  <textarea
+                    id="todo-edit-description-input"
+                    name="description"
+                    rows="5"
+                    data-testid="test-todo-edit-description-input"
+                  ></textarea>
+                </div>
+
+                <div class="todo-card__field">
+                  <label for="todo-edit-due-date-input">Due date</label>
+                  <input
+                    id="todo-edit-due-date-input"
+                    name="dueDate"
+                    type="datetime-local"
+                    data-testid="test-todo-edit-due-date-input"
+                  />
+                </div>
+              </div>
+
+              <div class="todo-card__edit-actions">
+                <button
+                  type="submit"
+                  data-testid="test-todo-save-button"
+                  class="btn btn--primary"
+                >
+                  Save
+                </button>
+                <button
+                  type="button"
+                  data-testid="test-todo-cancel-button"
+                  class="btn btn--neutral"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
